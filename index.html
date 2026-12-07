@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Liberatoria foto</title>
+  <style>
+    :root { --accent: #ff9500; --ink: #0d1a59; }
+    * { box-sizing: border-box; }
+    body { font-family: -apple-system, system-ui, sans-serif; margin: 0; background: #f2f2f7; color: #1c1c1e; }
+    header { padding: 22px 20px 6px; }
+    header h1 { font-size: 24px; margin: 0; }
+    header p { margin: 4px 0 0; color: #6c6c70; font-size: 15px; }
+    .card { background: #fff; border-radius: 14px; margin: 14px 14px; padding: 16px; }
+    .card h2 { font-size: 13px; text-transform: uppercase; letter-spacing: .04em; color: #6c6c70; margin: 0 0 10px; font-weight: 600; }
+    label { display: block; font-size: 14px; color: #3a3a3c; margin: 12px 0 4px; }
+    label:first-of-type { margin-top: 0; }
+    input[type=text], input[type=email], input[type=tel] {
+      width: 100%; font-size: 17px; padding: 12px; border: 1px solid #d1d1d6; border-radius: 10px; background: #fff; }
+    input:focus { outline: 2px solid var(--accent); border-color: transparent; }
+    .req::after { content: " *"; color: #d70015; }
+    .check { display: flex; gap: 10px; align-items: flex-start; margin: 10px 0; font-size: 16px; line-height: 1.35; }
+    .check input { width: 22px; height: 22px; flex: none; margin-top: 1px; accent-color: var(--accent); }
+    .legal { font-size: 14px; line-height: 1.5; color: #3a3a3c; }
+    .legal p { margin: 0 0 10px; }
+    details summary { color: var(--accent); font-weight: 600; cursor: pointer; font-size: 15px; }
+    .sig { position: relative; border: 1px dashed #aeaeb2; border-radius: 10px; height: 170px; background: #fafafa; touch-action: none; }
+    .sig canvas { width: 100%; height: 100%; display: block; }
+    .sig .hint { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; color: #aeaeb2; pointer-events: none; font-size: 15px; }
+    .sig .line { position: absolute; left: 16px; right: 16px; bottom: 38px; border-bottom: 1px solid #d1d1d6; pointer-events: none; }
+    .row { display: flex; justify-content: space-between; align-items: center; margin-top: 6px; }
+    .link { background: none; border: none; color: var(--accent); font-size: 15px; padding: 6px 0; }
+    .muted { color: #8e8e93; font-size: 13px; }
+    button.primary { width: 100%; background: var(--accent); color: #fff; border: none; border-radius: 14px;
+                     font-size: 18px; font-weight: 600; padding: 16px; }
+    button.primary:disabled { opacity: .5; }
+    .error { color: #d70015; font-size: 15px; margin: 0 16px; min-height: 1em; }
+    .done { text-align: center; padding: 30px 20px; }
+    .done .ok { font-size: 54px; }
+    .done a.btn { display: inline-block; margin-top: 16px; background: var(--accent); color: #fff; text-decoration: none;
+                  padding: 15px 22px; border-radius: 12px; font-weight: 600; font-size: 17px; word-break: break-all; }
+    .hidden { display: none; }
+  </style>
+</head>
+<body>
+<div id="loading" class="card done"><p>Caricamento del modulo…</p></div>
+
+<div id="message" class="hidden">
+  <div class="card done">
+    <h1 style="font-size:22px" id="msgTitle"></h1>
+    <p id="msgText"></p>
+    <a class="btn hidden" id="msgLink" href="#">Apri la galleria delle foto</a>
+  </div>
+</div>
+
+<div id="form" class="hidden">
+  <header>
+    <h1>Liberatoria foto</h1>
+    <p id="eventLine"></p>
+  </header>
+
+  <div class="card">
+    <h2>Il bambino o la bambina</h2>
+    <label class="req" for="minorName">Nome e cognome</label>
+    <input type="text" id="minorName" autocomplete="off" autocapitalize="words">
+    <label class="req" for="minorBirth">Luogo e data di nascita</label>
+    <input type="text" id="minorBirth" placeholder="es. Brescia, 12/05/2017" autocomplete="off">
+  </div>
+
+  <div class="card">
+    <h2>Genitori o tutori</h2>
+    <label class="req" for="parent1">Genitore 1 – nome e cognome</label>
+    <input type="text" id="parent1" autocomplete="name" autocapitalize="words">
+    <label for="parent2">Genitore 2 – nome e cognome (facoltativo)</label>
+    <input type="text" id="parent2" autocomplete="off" autocapitalize="words">
+    <label class="req" for="email">Email (qui ricevi il link delle foto)</label>
+    <input type="email" id="email" autocomplete="email" inputmode="email" autocapitalize="none">
+    <label for="phone">Cellulare</label>
+    <input type="tel" id="phone" autocomplete="tel" inputmode="tel">
+  </div>
+
+  <div class="card">
+    <h2>Autorizzazione</h2>
+    <div class="legal">
+      <p>I sottoscritti, genitori o tutori del minore (artt. 10 e 320 c.c., artt. 96 e 97 L. 633/1941),
+        autorizzano <span class="titolare"></span> a fotografarlo e a usare le immagini dei file indicati nel modulo per gli usi barrati:</p>
+      <p class="muted">L'elenco dei file lo aggiunge il fotografo: lo trovi nella copia firmata che ricevi per mail.</p>
+    </div>
+    <label class="check"><input type="checkbox" id="consentPrint" checked> Stampa delle fotografie</label>
+    <label class="check"><input type="checkbox" id="consentPublish" onchange="togglePublish()"> Pubblicazione sui siti dell'organizzatore</label>
+    <div id="sitesBox" class="hidden">
+      <label for="publishSites">Quali siti?</label>
+      <input type="text" id="publishSites" autocomplete="off">
+    </div>
+    <details>
+      <summary>Leggi il testo completo e l'informativa privacy</summary>
+      <div class="legal" style="margin-top:10px">
+        <p>Le foto non saranno usate in contesti lesivi di dignità, reputazione o decoro del minore, né
+          con dati che lo rendano identificabile o rintracciabile. Posa e utilizzo sono gratuiti. Il
+          consenso è revocabile in ogni momento per iscritto: la revoca vale per le pubblicazioni
+          future e comporta la richiesta di rimozione dai siti dell'organizzatore. Se firma un solo
+          genitore, dichiara sotto la propria responsabilità di agire con il consenso dell'altro o di
+          esercitare in via esclusiva la responsabilità genitoriale.</p>
+        <p><b>Privacy (Reg. UE 2016/679).</b> Titolare: <span class="titolare"></span>. Dati e immagini sono trattati solo per
+          gli usi autorizzati, conservati fino alla revoca e comunicati solo all'organizzatore o allo
+          stampatore, se autorizzati. Accesso, rettifica, cancellazione: <span id="emailPrivacy"></span>.</p>
+      </div>
+    </details>
+    <label class="check" style="margin-top:14px"><input type="checkbox" id="read"> Ho letto la liberatoria e l'informativa privacy</label>
+  </div>
+
+  <div class="card">
+    <h2>Firma genitore 1</h2>
+    <div class="sig" id="sig1"><canvas></canvas><div class="line"></div><div class="hint">Firma qui col dito</div></div>
+    <div class="row"><span class="muted">Firma come su un foglio</span><button class="link" onclick="pads.sig1.clear()">Cancella</button></div>
+  </div>
+
+  <div class="card hidden" id="sig2Card">
+    <h2>Firma genitore 2</h2>
+    <div class="sig" id="sig2"><canvas></canvas><div class="line"></div><div class="hint">Firma qui col dito</div></div>
+    <div class="row"><span class="muted"></span><button class="link" onclick="pads.sig2.clear()">Cancella</button></div>
+  </div>
+
+  <p class="error" id="error"></p>
+  <div style="padding: 6px 14px 40px">
+    <button class="primary" id="send" onclick="send()">Invia la liberatoria</button>
+    <p class="muted" style="text-align:center">Quando le foto sono pronte ricevi per mail il link e la copia firmata.</p>
+  </div>
+</div>
+
+<div id="thanks" class="hidden">
+  <div class="card done">
+    <div class="ok">✅</div>
+    <h1 style="font-size:22px">Grazie, fatto!</h1>
+    <p>Quando le foto saranno pronte riceverai per mail il link della galleria e la copia della liberatoria firmata. Il link è anche qui sotto: le foto compariranno appena il fotografo le pubblica.</p>
+    <a class="btn" id="galleryLink" href="#">Apri la galleria delle foto</a>
+    <p class="muted" style="margin-top:16px">Salva questa pagina o la mail per ritrovare il link.</p>
+  </div>
+</div>
+
+<script>
+  const SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbw6V3MBhKdU7v3s5omy7ceGP8sVP4GoYIgivlPfu5u4in56UWKBTZCLUeMFK1KNpog0/exec';
+  const TOKEN = new URLSearchParams(location.search).get('s') || '';
+
+  // Parla con lo script senza cookie: così gli account Google del telefono non contano.
+  async function api(action, extra) {
+    const res = await fetch(SCRIPT_URL, {
+      method: 'POST', credentials: 'omit', redirect: 'follow',
+      headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+      body: JSON.stringify(Object.assign({ action: action, token: TOKEN }, extra || {}))
+    });
+    const r = await res.json();
+    if (r.error) throw new Error(r.error);
+    return r;
+  }
+
+  function showMessage(title, text, link) {
+    document.getElementById('loading').classList.add('hidden');
+    document.getElementById('msgTitle').textContent = title;
+    document.getElementById('msgText').textContent = text;
+    const a = document.getElementById('msgLink');
+    if (link) { a.href = link; a.classList.remove('hidden'); }
+    document.getElementById('message').classList.remove('hidden');
+  }
+
+  function Pad(el) {
+    const canvas = el.querySelector('canvas'), hint = el.querySelector('.hint');
+    const ctx = canvas.getContext('2d');
+    let drawing = false, empty = true, last = null;
+    function resize() {
+      const r = canvas.getBoundingClientRect(), dpr = window.devicePixelRatio || 1;
+      const old = empty ? null : canvas.toDataURL();
+      canvas.width = Math.round(r.width * dpr); canvas.height = Math.round(r.height * dpr);
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      ctx.lineCap = 'round'; ctx.lineJoin = 'round'; ctx.lineWidth = 2.6; ctx.strokeStyle = '#0d1a59';
+      if (old) { const img = new Image(); img.onload = () => ctx.drawImage(img, 0, 0, r.width, r.height); img.src = old; }
+    }
+    function pos(e) { const r = canvas.getBoundingClientRect(); return { x: e.clientX - r.left, y: e.clientY - r.top }; }
+    canvas.addEventListener('pointerdown', e => { drawing = true; last = pos(e); canvas.setPointerCapture(e.pointerId); e.preventDefault(); });
+    canvas.addEventListener('pointermove', e => {
+      if (!drawing) return;
+      const p = pos(e);
+      ctx.beginPath(); ctx.moveTo(last.x, last.y); ctx.lineTo(p.x, p.y); ctx.stroke();
+      last = p;
+      if (empty) { empty = false; hint.style.display = 'none'; }
+      e.preventDefault();
+    });
+    const end = () => { drawing = false; };
+    canvas.addEventListener('pointerup', end); canvas.addEventListener('pointercancel', end);
+    this.clear = () => { ctx.clearRect(0, 0, canvas.width, canvas.height); empty = true; hint.style.display = ''; };
+    this.isEmpty = () => empty;
+    this.data = () => empty ? '' : canvas.toDataURL('image/png');
+    this.resize = resize;
+    resize();
+  }
+
+  let pads = {};
+  const $ = id => document.getElementById(id);
+
+  async function start() {
+    if (!TOKEN) return showMessage('QR non valido', 'Il link è incompleto. Inquadra di nuovo il QR del fotografo.');
+    let info;
+    for (let i = 0; i < 3 && !info; i++) {
+      try { info = await api('info'); }
+      catch (e) {
+        if (/QR|codice/.test(e.message)) return showMessage('QR non valido', e.message);
+        if (i === 2) return showMessage('Connessione assente', 'Non riesco a caricare il modulo. Controlla la connessione e ricarica la pagina.');
+        await new Promise(r => setTimeout(r, 1500));
+      }
+    }
+    if (info.status !== 'open') return showMessage('Modulo già inviato', 'Grazie, il modulo è già stato inviato.', info.link);
+    $('eventLine').textContent = (info.event || '') + (info.date ? ' · ' + info.date : '');
+    document.querySelectorAll('.titolare').forEach(e => e.textContent = info.titolare);
+    $('emailPrivacy').textContent = info.emailPrivacy;
+    document.title = 'Liberatoria – ' + info.titolare;
+    $('loading').classList.add('hidden');
+    $('form').classList.remove('hidden');
+    pads.sig1 = new Pad($('sig1'));
+  }
+
+  function togglePublish() { $('sitesBox').classList.toggle('hidden', !$('consentPublish').checked); }
+
+  $('parent2').addEventListener('input', () => {
+    const show = $('parent2').value.trim() !== '';
+    $('sig2Card').classList.toggle('hidden', !show);
+    if (show && !pads.sig2) pads.sig2 = new Pad($('sig2'));
+    else if (show) pads.sig2.resize();
+  });
+  window.addEventListener('resize', () => Object.values(pads).forEach(p => p.resize()));
+
+  function fail(msg, el) {
+    $('error').textContent = msg;
+    if (el) { el.scrollIntoView({ behavior: 'smooth', block: 'center' }); if (el.focus) el.focus(); }
+    else $('error').scrollIntoView({ behavior: 'smooth', block: 'center' });
+  }
+
+  function send() {
+    $('error').textContent = '';
+    const v = id => $(id).value.trim();
+    for (const id of ['minorName', 'minorBirth', 'parent1', 'email']) {
+      if (!v(id)) return fail('Compila i campi segnati con *.', $(id));
+    }
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v('email'))) return fail('L\'indirizzo email non sembra corretto.', $('email'));
+    if (!$('read').checked) return fail('Spunta "Ho letto la liberatoria" per continuare.', $('read'));
+    if (pads.sig1.isEmpty()) return fail('Manca la firma del genitore 1.', $('sig1'));
+    const two = v('parent2') !== '';
+    if (two && (!pads.sig2 || pads.sig2.isEmpty())) return fail('Manca la firma del genitore 2.', $('sig2'));
+
+    const data = {
+      minorName: v('minorName'), minorBirth: v('minorBirth'),
+      parent1: v('parent1'), parent2: v('parent2'),
+      email: v('email'), phone: v('phone'),
+      consentPrint: $('consentPrint').checked, consentPublish: $('consentPublish').checked,
+      publishSites: v('publishSites'),
+      sig1: pads.sig1.data(), sig2: two ? pads.sig2.data() : ''
+    };
+    const btn = $('send');
+    btn.disabled = true; btn.textContent = 'Invio in corso…';
+    api('submit', { data: data })
+      .then(r => {
+        if (r && r.link) $('galleryLink').href = r.link; else $('galleryLink').style.display = 'none';
+        $('form').classList.add('hidden'); $('thanks').classList.remove('hidden');
+        window.scrollTo(0, 0);
+      })
+      .catch(err => {
+        btn.disabled = false; btn.textContent = 'Invia la liberatoria';
+        const m = err && err.message;
+        fail(m && !/fetch|network|load/i.test(m) ? m : 'Invio non riuscito: controlla la connessione e riprova.');
+      });
+  }
+  start();
+</script>
+</body>
+</html>
