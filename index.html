@@ -87,7 +87,7 @@
         autorizzano <span class="titolare"></span> a fotografarlo e a usare le immagini dei file indicati nel modulo per gli usi barrati:</p>
       <p class="muted">L'elenco dei file lo aggiunge il fotografo: lo trovi nella copia firmata che ricevi per mail.</p>
     </div>
-    <label class="check"><input type="checkbox" id="consentPrint" checked> Stampa delle fotografie</label>
+    <label class="check"><input type="checkbox" id="consentPrint" checked> <span id="firstUse">Stampa delle fotografie</span></label>
     <label class="check"><input type="checkbox" id="consentPublish" onchange="togglePublish()"> Pubblicazione sui siti dell'organizzatore</label>
     <div id="sitesBox" class="hidden">
       <label for="publishSites">Quali siti?</label>
@@ -213,6 +213,7 @@
     $('eventLine').textContent = (info.event || '') + (info.date ? ' · ' + info.date : '');
     document.querySelectorAll('.titolare').forEach(e => e.textContent = info.titolare);
     $('emailPrivacy').textContent = info.emailPrivacy;
+    if (info.use) $('firstUse').textContent = info.use;
     document.title = 'Liberatoria – ' + info.titolare;
     $('loading').classList.add('hidden');
     $('form').classList.remove('hidden');
